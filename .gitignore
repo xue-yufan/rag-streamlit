@@ -1,38 +1,97 @@
-# 环境变量（包含 API Key 等敏感信息）
+# ========== 环境变量与敏感配置 ==========
 .env
 .env.local
 .env.*.local
+*.secret
+*.key
 
-# Python 缓存
+# ========== Python 缓存与编译文件 ==========
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
 *.pyd
+*.so
+*.dll
+*.dylib
+.Python
+*.egg-info/
+*.egg
+dist/
+build/
+develop-eggs/
+downloads/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.manifest
+*.spec
 
-# 虚拟环境
+# ========== 虚拟环境 ==========
 .venv/
 venv/
 ENV/
 env/
+virtualenv/
 
-# 运行时产物（向量数据库、md5 缓存等）
+# ========== 运行时数据与本地存储 ==========
 storage/
 chroma_db/
 md5/
 *.db
 *.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.temp
+chat_history/   # 如果你不希望用户会话记录被提交
 
-# IDE 配置
+# ========== 项目特有数据 ==========
+data/           # 如果你的 data/ 包含业务敏感文件或大文件，排除
+# 若 data/ 是测试用的非敏感文件，可删掉这一行
+
+# ========== IDE 与编辑器 ==========
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# 包管理锁文件（可选，如果你想分享依赖）
-# 但通常推荐上传 pyproject.toml 或 requirements.txt，而不是 uv.lock
-uv.lock
-
-# 其他
+*~
 .DS_Store
+.spotlight/
+*.iml
+.project
+.classpath
+.settings/
+
+# ========== 测试与覆盖率 ==========
+.pytest_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+
+# ========== Jupyter Notebook（如果有） ==========
+.ipynb_checkpoints/
+*.ipynb
+
+# ========== 包管理锁文件（可选，根据习惯） ==========
+uv.lock
+poetry.lock
+Pipfile.lock
+
+# ========== 日志文件 ==========
 *.log
-*.tmp
+logs/
+
+# ========== 系统生成文件 ==========
+Thumbs.db
+desktop.ini
